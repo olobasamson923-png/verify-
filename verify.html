@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brilliant School verification</title><body style="font:20px system-ui;padding:20px;text-align:center"><h2>Brilliant School</h2><h1 id="r">Scan a certificate QR code</h1><p id="d" style="white-space:pre-line"></p><script>
+const list=[];
+async function check(){const t=location.hash.slice(1),r=document.getElementById('r'),d=document.getElementById('d');d.textContent='';if(!t)return;
+const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));const h=[...new Uint8Array(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+if(!list.includes(h)){r.textContent='Not verified: no matching record';r.style.color='#b00020';return}
+const a=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));r.textContent='Genuine certificate';r.style.color='#096b2b';d.textContent=[a[1],a[2],'Academic year '+a[3],'Issued '+a[4],a[0]].join('\n')}
+onhashchange=check;check();</script>
